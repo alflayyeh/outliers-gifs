@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUTLIERS — GIF Library</title>
+<!--site-only: stripped by src/bundle.py, since a single file has no sibling assets-->
+<meta name="description" content="Every character from OUTLIERS: One Gazillion Problems as a downloadable GIF. Pick someone, pick what they do, add a caption, download it.">
+<meta property="og:title" content="OUTLIERS — GIF Library">
+<meta property="og:description" content="19 characters · walk, stand, look around · put your own text under them.">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<!--/site-only-->
+<style>
+  :root{
+    --bg:#080810; --panel:#101018; --panel2:#16161f; --line:#26262f;
+    --gold:#f0d060; --green:#40d080; --red:#ff5060;
+    --text:#e8e8ee; --dim:#808088;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13px;
+       line-height:1.5;-webkit-font-smoothing:antialiased}
+  img,canvas{image-rendering:pixelated}
+  button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
+  a{color:var(--gold)}
+
+  /* ---------- shell ---------- */
+  header{border-bottom:1px solid var(--line);padding:22px 24px 18px;
+         background:linear-gradient(180deg,#0d0d16,#080810)}
+  h1{margin:0;font-size:19px;letter-spacing:2px;color:var(--gold)}
+  .tag{color:var(--dim);margin-top:4px}
+  .tag b{color:var(--text);font-weight:400}
+
+  .wrap{display:grid;grid-template-columns:1fr 400px;gap:24px;
+        max-width:1500px;margin:0 auto;padding:22px 24px 60px}
+  @media(max-width:1080px){ .wrap{grid-template-columns:1fr} }
+
+  /* ---------- browse ---------- */
+  .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+  input[type=search]{flex:1;min-width:200px;background:var(--panel);color:var(--text);
+    border:1px solid var(--line);border-radius:6px;padding:9px 12px;font:inherit;outline:none}
+  input[type=search]:focus{border-color:var(--gold)}
+  .count{color:var(--dim);white-space:nowrap}
+
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+        padding:10px 8px 9px;text-align:center;position:relative;transition:.12s;
+        display:flex;flex-direction:column;align-items:center}
+  .card:hover{border-color:#3a3a48;transform:translateY(-2px)}
+  .card.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+  .card img,.card canvas{width:78px;height:117px;display:block}
+  .card .nm{margin-top:8px;font-size:12px;line-height:1.35}
+  .card .ti{color:var(--dim);font-size:10.5px;line-height:1.3;margin-top:2px;
+            text-transform:uppercase;letter-spacing:.4px}
+  .add{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:6px;
+       background:#1e1e28;color:var(--dim);border:1px solid var(--line);font-size:13px;
+       line-height:19px;text-align:center;opacity:0;transition:.12s}
+  .card:hover .add,.add.on{opacity:1}
+  .add.on{background:var(--gold);color:#0b0b12;border-color:var(--gold)}
+
+  /* ---------- studio ---------- */
+  .studio{position:sticky;top:16px;align-self:start;background:var(--panel);
+          border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  @media(max-width:1080px){ .studio{position:static;order:-1} }
+  .sh{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;
+      justify-content:space-between;align-items:center;gap:10px}
+  .sh h2{margin:0;font-size:13px;letter-spacing:1.2px;color:var(--gold)}
+  .sh .who{color:var(--dim);font-size:11px;margin-top:2px}
+  .nav{display:flex;gap:5px}
+  .nav button{width:26px;height:26px;border:1px solid var(--line);border-radius:6px;
+              color:var(--dim);line-height:22px;text-align:center}
+  .nav button:hover{color:var(--gold);border-color:var(--gold)}
+
+  .stage{background:var(--panel2);border-bottom:1px solid var(--line);padding:18px;
+         min-height:210px;display:flex;align-items:center;justify-content:center;
+         background-image:
+           linear-gradient(45deg,#14141c 25%,transparent 25%,transparent 75%,#14141c 75%),
+           linear-gradient(45deg,#14141c 25%,transparent 25%,transparent 75%,#14141c 75%);
+         background-size:16px 16px;background-position:0 0,8px 8px}
+  #preview{max-width:100%;height:auto}
+
+  .ctl{padding:14px 16px;border-bottom:1px solid var(--line)}
+  .ctl:last-of-type{border-bottom:none}
+  .lbl{color:var(--dim);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;
+       margin-bottom:7px;display:flex;justify-content:space-between}
+  .lbl span{color:var(--text);letter-spacing:0}
+  .row{display:flex;gap:6px;flex-wrap:wrap}
+  .row button{border:1px solid var(--line);border-radius:6px;padding:6px 10px;
+              background:var(--panel2);color:var(--dim);font-size:11.5px}
+  .row button:hover{color:var(--text);border-color:#3a3a48}
+  .row button.on{background:var(--gold);color:#0b0b12;border-color:var(--gold)}
+  .row button.sq{padding:6px 0;width:34px;text-align:center}
+
+  input[type=range]{width:100%;accent-color:var(--gold);margin:2px 0 0}
+  .swatches{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .sw{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);padding:0}
+  .sw.on{box-shadow:0 0 0 2px var(--gold);border-color:var(--gold)}
+  .sw.alpha{background-image:
+      linear-gradient(45deg,#3a3a44 25%,transparent 25%,transparent 75%,#3a3a44 75%),
+      linear-gradient(45deg,#3a3a44 25%,transparent 25%,transparent 75%,#3a3a44 75%);
+      background-size:10px 10px;background-position:0 0,5px 5px;background-color:#1c1c26}
+  input[type=color]{width:26px;height:26px;padding:0;border:1px solid var(--line);
+                    border-radius:6px;background:none;cursor:pointer}
+
+  .out{padding:14px 16px;background:#0c0c14}
+  .meta{color:var(--dim);font-size:11px;margin-bottom:10px;display:flex;
+        justify-content:space-between;gap:8px}
+  .go{width:100%;background:var(--gold);color:#0b0b12;border-radius:8px;padding:11px;
+      font-size:13px;letter-spacing:1px;font-weight:700}
+  .go:hover{filter:brightness(1.08)}
+  .go:disabled{opacity:.5;cursor:default}
+  .alt{display:flex;gap:8px;margin-top:8px}
+  .alt button{flex:1;border:1px solid var(--line);border-radius:8px;padding:8px;
+              color:var(--dim);font-size:11.5px}
+  .alt button:hover{color:var(--text);border-color:#3a3a48}
+  .track{display:none;height:3px;background:var(--line);border-radius:2px;margin-top:9px;
+         overflow:hidden}
+  .bar{height:100%;width:0;background:var(--gold);transition:width .12s linear}
+  .status{margin-top:9px;font-size:11px;color:var(--dim);min-height:16px}
+  .status.ok{color:var(--green)} .status.err{color:var(--red)}
+
+  .capin{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+  .capin:last-child{margin-bottom:0}
+  .capin span{color:var(--dim);font-size:10.5px;width:62px;flex:none;overflow:hidden;
+              text-overflow:ellipsis;white-space:nowrap}
+  .capin input{flex:1;min-width:0;background:var(--panel2);color:var(--text);
+    border:1px solid var(--line);border-radius:6px;padding:6px 9px;font:inherit;
+    font-size:12px;outline:none}
+  .capin input:focus{border-color:var(--gold)}
+
+  .lineup{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .chip{background:var(--panel2);border:1px solid var(--line);border-radius:20px;
+        padding:3px 8px 3px 10px;font-size:11px;display:flex;gap:6px;align-items:center}
+  .chip button{color:var(--dim);font-size:13px;line-height:1}
+  .chip button:hover{color:var(--red)}
+
+  footer{border-top:1px solid var(--line);padding:20px 24px 40px;color:var(--dim);
+         max-width:1500px;margin:0 auto}
+  footer code{background:var(--panel);border:1px solid var(--line);border-radius:4px;
+              padding:1px 5px;color:var(--text)}
+  .banner{display:block;max-width:100%;margin:14px auto 0;opacity:.9}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>OUTLIERS — GIF LIBRARY</h1>
+  <div class="tag">Every character from <b>One Gazillion Problems</b>, as a GIF.
+    Pick someone, pick what they do, download it. <span id="hdrcount"></span></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Search a name or a title — sarah, almontaha, the goat…" autocomplete="off">
+      <div class="count" id="count"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <img class="banner" id="banner" data-src="gifs/cast-lineup.gif" alt="The whole cast walking">
+  </main>
+
+  <aside class="studio">
+    <div class="sh">
+      <div>
+        <h2>STUDIO</h2>
+        <div class="who" id="who"></div>
+      </div>
+      <div class="nav">
+        <button id="prev" title="Previous character">‹</button>
+        <button id="next" title="Next character">›</button>
+      </div>
+    </div>
+
+    <div class="stage"><canvas id="preview"></canvas></div>
+
+    <div class="ctl">
+      <div class="lbl">Action</div>
+      <div class="row" id="actions"></div>
+    </div>
+
+    <div class="ctl">
+      <div class="lbl">Size <span id="dims"></span></div>
+      <div class="row" id="scales"></div>
+    </div>
+
+    <div class="ctl">
+      <div class="lbl">Speed <span id="fpsv"></span></div>
+      <input type="range" id="fps" min="2" max="20" step="1" value="8">
+    </div>
+
+    <div class="ctl">
+      <div class="lbl">Background</div>
+      <div class="swatches" id="bgs"></div>
+    </div>
+
+    <div class="ctl">
+      <div class="lbl">Text under them <span id="capnote"></span></div>
+      <div id="caps"></div>
+      <div class="row" style="margin-top:8px;align-items:center">
+        <button id="usenames">Use their names</button>
+        <button id="clearcaps">Clear</button>
+        <input type="color" id="capcolor" value="#ffffff" title="Text colour">
+      </div>
+    </div>
+
+    <div class="ctl">
+      <div class="lbl">Extras</div>
+      <div class="row">
+        <button id="flip">Mirror</button>
+        <button id="clearLineup" style="display:none">Clear lineup</button>
+      </div>
+      <div class="lineup" id="lineup" style="margin-top:8px"></div>
+    </div>
+
+    <div class="out">
+      <div class="meta"><span id="mframes"></span><span id="msize"></span></div>
+      <button class="go" id="download">DOWNLOAD GIF</button>
+      <div class="alt">
+        <button id="dlpng">Still PNG</button>
+        <button id="dlsheet">Sprite sheet</button>
+      </div>
+      <div class="track"><div class="bar" id="bar"></div></div>
+      <div class="status" id="status"></div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div id="folderNote"><b style="color:var(--text)">Ready-made files</b> — <code>gifs/&lt;character&gt;/</code> already holds
+     walk in four directions, look-around, walk-across and standing stills for all
+     <span id="fcount"></span> characters at 4×. Right-click any card above to save that walk directly.
+     Rebuild or re-scale the whole set with
+     <code>python3 src/make_gifs.py --game ~/outliers-game --out . --scale 6</code>.</div>
+  <!--site-only-->
+  <div style="margin-top:6px">Want it offline? Grab
+     <a href="outliers-gif-studio.html" download>outliers-gif-studio.html</a> — the whole
+     thing in one file, works with no internet at all.</div>
+  <!--/site-only-->
+  <div style="margin-top:6px">Sprites and characters from <b style="color:var(--text)">OUTLIERS:
+     One Gazillion Problems</b>. Everything runs in your browser — nothing you type or
+     make is uploaded anywhere.</div>
+</footer>
+
+<script src="studio-data.js"></script>
+<script src="src/gif-encoder.js"></script>
+<script>
+"use strict";
+(function(){
+  var D = window.OUTLIERS, FW = D.frame[0], FH = D.frame[1];
+  var CHARS = D.characters, SHEETS = {};
+
+  // `fps` is the speed each action looks right at; the slider then moves from there
+  var ACTIONS = [
+    {id:"walk-down",   label:"Walk ↓",      fps:8},
+    {id:"walk-up",     label:"Walk ↑",      fps:8},
+    {id:"walk-left",   label:"Walk ←",      fps:8},
+    {id:"walk-right",  label:"Walk →",      fps:8},
+    {id:"stand",       label:"Stand",       fps:8},
+    {id:"turn",        label:"Look around", fps:3},
+    {id:"across",      label:"Walk across", fps:8}
+  ];
+  var SCALES = [1,2,3,4,6,8];
+  var ACROSS_MARGIN = 6;                     // pixels of character kept on screen
+  var BGS = [
+    {id:"none",    css:null,      title:"Transparent"},
+    {id:"#080810", css:"#080810", title:"Game night"},
+    {id:"#101018", css:"#101018", title:"Panel"},
+    {id:"#ffffff", css:"#ffffff", title:"White"},
+    {id:"#f0d060", css:"#f0d060", title:"Outliers gold"},
+    {id:"#00b140", css:"#00b140", title:"Green screen"}
+  ];
+
+  var SINGLE_FILE = !!window.OUTLIERS_SINGLE_FILE;   // set by src/bundle.py
+  var CAPTION_FONT = '"Courier New", ui-monospace, Menlo, Consolas, monospace';
+  var S = { key:CHARS[0].key, lineup:[], action:"walk-down", dir:"down", scale:4,
+            fps:D.fps||8, bg:"none", flip:false,
+            caps:{},                  // keyed by character, so it survives switching
+            capColor:"#ffffff" };
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- frame building ---------------------------------------------
+     Everything is composed at 1x. The GIF encoder magnifies the palette
+     indices instead of the pixels, so the source stays small and the preview,
+     the download and the pre-baked library all agree pixel for pixel. */
+
+  function members(){
+    return S.lineup.length ? S.lineup : [S.key];
+  }
+  function charOf(key){
+    for (var i=0;i<CHARS.length;i++) if (CHARS[i].key===key) return CHARS[i];
+    return CHARS[0];
+  }
+  function framesFor(c, action){
+    if (action === "turn") return ["down","left","up","right"].map(function(d){ return c.idle[d]; });
+    if (action === "across") return c.walk.right;
+    if (action === "stand") return [c.idle[S.dir]];
+    return c.walk[action.split("-")[1]];
+  }
+  function captions(){
+    return members().map(function(k){ return (S.caps[k] || "").trim(); });
+  }
+  function captioned(){
+    return captions().some(function(t){ return t.length > 0; });
+  }
+  function fontPx(scale){ return Math.max(9, Math.round(6.6*scale)); }
+  function bandPx(scale){ return captioned() ? Math.round(fontPx(scale)*1.62) : 0; }
+
+  function plan(){
+    var keys = members(), cs = keys.map(charOf);
+    var across = S.action === "across";
+    var span = across ? cs.length + 3 : cs.length;
+    var seqs = cs.map(function(c){ return framesFor(c, S.action); });
+    var steps = across ? 24 : seqs.reduce(function(m,s){ return Math.max(m, s.length); }, 1);
+    return {cs:cs, seqs:seqs, w:FW*span, h:FH, steps:steps, across:across,
+            caps:captions()};
+  }
+  // Final pixel size, caption band included.
+  function outSize(p, scale){
+    return [p.w*scale, p.h*scale + bandPx(scale)];
+  }
+
+  /* One frame, drawn at `scale`. Sprites are nearest-neighbour so they stay
+     pixel-crisp; captions are real text at the output size, because a font
+     rasterised at 1x and then blown up is unreadable mush. */
+  function render(p, i, ctx, scale){
+    scale = scale || 1;
+    var size = outSize(p, scale), W = size[0], H = size[1];
+    ctx.clearRect(0,0,W,H);
+    if (S.bg !== "none"){ ctx.fillStyle = S.bg; ctx.fillRect(0,0,W,H); }
+    ctx.imageSmoothingEnabled = false;
+
+    // In "across" the group tracks from just inside the left edge to just short
+    // of the right, measured off the art's real extent rather than the 48px cell
+    // — starting fully outside would spend frames on an empty picture.
+    var lead = 0;
+    if (p.across){
+      var first = p.cs[0].box, last = p.cs[p.cs.length-1].box;
+      var x0 = ACROSS_MARGIN - first[2];
+      var x1 = p.w - ACROSS_MARGIN - (last[0] + FW*(p.cs.length-1));
+      lead = Math.round(x0 + (x1 - x0) * (i / (p.steps - 1)));
+    }
+    for (var n=0;n<p.cs.length;n++){
+      var seq = p.seqs[n], f = seq[i % seq.length];
+      draw(ctx, p.cs[n].key, f, (p.across ? lead + n*FW : n*FW) * scale, scale);
+    }
+    if (bandPx(scale)) drawCaptions(p, ctx, scale);
+  }
+
+  function draw(ctx, key, frame, x, scale){
+    var img = SHEETS[key];
+    if (!img) return;
+    var w = FW*scale, h = FH*scale;
+    // "left"/"right" art already exists per direction; Mirror flips whatever is shown
+    if (S.flip){
+      ctx.save();
+      ctx.translate(x+w,0); ctx.scale(-1,1);
+      ctx.drawImage(img, frame*FW,0,FW,FH, 0,0,w,h);
+      ctx.restore();
+    } else {
+      ctx.drawImage(img, frame*FW,0,FW,FH, x,0,w,h);
+    }
+  }
+
+  function drawCaptions(p, ctx, scale){
+    var base = fontPx(scale), y = p.h*scale + Math.round(base*1.18);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.lineJoin = "round";
+    ctx.miterLimit = 2;
+    ctx.strokeStyle = outlineFor(S.capColor);
+    ctx.fillStyle = S.capColor;
+
+    // While the group is moving there is no fixed spot under anyone, so the
+    // captions merge into one line centred under the whole strip.
+    var items = p.across
+      ? [{text:p.caps.filter(Boolean).join("  ·  "), cx:p.w*scale/2, max:(p.w-6)*scale}]
+      : p.caps.map(function(t,n){
+          return {text:t, cx:(n*FW + FW/2)*scale, max:(FW-2)*scale};
+        });
+
+    items.forEach(function(it){
+      if (!it.text) return;
+      var size = base;
+      ctx.font = size + "px " + CAPTION_FONT;
+      while (size > 8 && ctx.measureText(it.text).width > it.max){
+        size -= 1;
+        ctx.font = size + "px " + CAPTION_FONT;
+      }
+      ctx.lineWidth = Math.max(2, Math.round(scale*0.9));
+      ctx.strokeText(it.text, it.cx, y);
+      ctx.fillText(it.text, it.cx, y);
+    });
+  }
+
+  // Light text gets a dark halo and vice versa, so a caption survives any background.
+  function outlineFor(hex){
+    var r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16),
+        b = parseInt(hex.slice(5,7),16);
+    return (0.299*r + 0.587*g + 0.114*b) > 140 ? "#0b0b12" : "#ffffff";
+  }
+
+  function buildFrames(){
+    var p = plan();
+    // Without a caption the encoder can magnify palette indices, which is far
+    // cheaper than compositing every output pixel here.
+    var scale = captioned() ? S.scale : 1;
+    var size = outSize(p, scale);
+    var cv = document.createElement("canvas");
+    cv.width = size[0]; cv.height = size[1];
+    var ctx = cv.getContext("2d", {willReadFrequently:true});
+    var out = [];
+    for (var i=0;i<p.steps;i++){
+      render(p, i, ctx, scale);
+      out.push(ctx.getImageData(0,0,size[0],size[1]));
+    }
+    return {frames:out, plan:p, encodeScale: captioned() ? 1 : S.scale};
+  }
+
+  /* ---------- live preview ---------- */
+  var anim = null;
+  function startPreview(){
+    if (anim) cancelAnimationFrame(anim);
+    var p = plan(), size = outSize(p, S.scale);
+    var cv = $("preview");
+    cv.width = size[0]; cv.height = size[1];
+    cv.style.width = Math.min(size[0], 360) + "px";
+
+    var ctx = cv.getContext("2d");
+    var i = 0, last = 0;
+
+    (function tick(t){
+      anim = requestAnimationFrame(tick);
+      if (t - last < 1000/S.fps) return;
+      last = t;
+      render(p, i, ctx, S.scale);
+      i = (i+1) % p.steps;
+    })(0);
+
+    $("dims").textContent = size[0] + "×" + size[1] + " px";
+    $("mframes").textContent = p.steps + " frame" + (p.steps===1?"":"s") +
+      " · " + S.fps + " fps";
+    $("msize").textContent = "";
+  }
+
+  /* ---------- output ---------- */
+  function filename(ext){
+    var who = S.lineup.length > 1 ? "lineup-" + S.lineup.length : members()[0];
+    var cap = captions().filter(Boolean)[0] || "";
+    var slug = cap.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,28);
+    return "outliers-" + who + "-" + S.action + "-" + S.scale + "x" +
+           (S.flip ? "-mirror" : "") + (slug ? "-" + slug : "") + "." + ext;
+  }
+  function save(blob, name){
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  }
+  function status(msg, cls){
+    var el = $("status");
+    el.textContent = msg;
+    el.className = "status" + (cls ? " " + cls : "");
+  }
+
+  $("download").onclick = function(){
+    var btn = this, t0 = performance.now();
+    btn.disabled = true;
+    status("Encoding…");
+    $("bar").style.width = "0%";
+    $("bar").parentNode.style.display = "block";
+
+    var b = buildFrames();
+    window.encodeGIFAsync(b.frames, {
+      delay: 1000/S.fps,
+      scale: b.encodeScale
+    }, function(done, total){
+      $("bar").style.width = Math.round(100*done/total) + "%";
+    }).then(function(bytes){
+      save(new Blob([bytes], {type:"image/gif"}), filename("gif"));
+      var kb = (bytes.length/1024).toFixed(0);
+      $("msize").textContent = kb + " KB";
+      status("Saved " + filename("gif") + " · " + kb + " KB · " +
+             Math.round(performance.now()-t0) + " ms", "ok");
+    }).catch(function(e){
+      status("Could not encode: " + e.message, "err");
+    }).then(function(){
+      btn.disabled = false;
+      $("bar").parentNode.style.display = "none";
+    });
+  };
+
+  $("dlpng").onclick = function(){
+    var p = plan(), size = outSize(p, S.scale);
+    var cv = document.createElement("canvas");
+    cv.width = size[0]; cv.height = size[1];
+    render(p, 0, cv.getContext("2d"), S.scale);
+    cv.toBlob(function(b){ save(b, filename("png")); status("Saved " + filename("png"), "ok"); });
+  };
+
+  $("dlsheet").onclick = function(){
+    var c = charOf(members()[0]);
+    fetch(c.sheet).then(function(r){ return r.blob(); }).then(function(b){
+      save(b, "outliers-" + c.key + "-spritesheet.png");
+      status("Saved the raw " + FW + "×" + FH + " sheet", "ok");
+    });
+  };
+
+  /* ---------- controls ---------- */
+  function chips(host, items, isOn, onPick, cls){
+    host.innerHTML = "";
+    items.forEach(function(it){
+      var b = document.createElement("button");
+      if (cls) b.className = cls;
+      if (it.css !== undefined){
+        b.className = "sw" + (it.css === null ? " alpha" : "");
+        if (it.css) b.style.background = it.css;
+        b.title = it.title;
+      } else {
+        b.textContent = it.id === "stand"
+          ? "Stand " + {down:"↓", up:"↑", left:"←", right:"→"}[S.dir]
+          : it.label;
+      }
+      if (isOn(it)) b.classList.add("on");
+      b.onclick = function(){ onPick(it); };
+      host.appendChild(b);
+    });
+  }
+
+  function paintControls(){
+    chips($("actions"), ACTIONS,
+      function(a){ return a.id === S.action; },
+      function(a){
+        if (a.id.indexOf("walk-") === 0) S.dir = a.id.split("-")[1];
+        S.action = a.id;
+        S.fps = a.fps;
+        $("fps").value = a.fps;
+        refresh();
+      });
+
+    chips($("scales"), SCALES.map(function(s){ return {id:s, label:s+"×"}; }),
+      function(s){ return s.id === S.scale; },
+      function(s){ S.scale = s.id; refresh(); }, "sq");
+
+    chips($("bgs"), BGS,
+      function(b){ return b.id === S.bg; },
+      function(b){ S.bg = b.id; refresh(); });
+
+    paintCaptions();
+    $("flip").classList.toggle("on", S.flip);
+    $("fpsv").textContent = S.fps + " fps";
+    $("clearLineup").style.display = S.lineup.length ? "" : "none";
+
+    var lu = $("lineup");
+    lu.innerHTML = "";
+    S.lineup.forEach(function(k){
+      var c = charOf(k), el = document.createElement("span");
+      el.className = "chip";
+      el.textContent = c.name.split(" ")[0];
+      var x = document.createElement("button");
+      x.textContent = "×";
+      x.onclick = function(){ toggleLineup(k); };
+      el.appendChild(x);
+      lu.appendChild(el);
+    });
+
+    var c = charOf(S.key);
+    $("who").textContent = S.lineup.length > 1
+      ? S.lineup.length + " characters together"
+      : c.name + (c.title ? " · " + c.title : "");
+  }
+
+  /* One text box per character on stage. Keying by character means a caption
+     you typed for Sarah is still there when you come back to her. */
+  function paintCaptions(){
+    var host = $("caps"), keys = members();
+    host.innerHTML = "";
+    keys.forEach(function(k){
+      var c = charOf(k);
+      var row = document.createElement("div");
+      row.className = "capin";
+      var lab = document.createElement("span");
+      lab.textContent = keys.length > 1 ? c.name.split(" ")[0] : "Caption";
+      var inp = document.createElement("input");
+      inp.type = "text";
+      inp.maxLength = 60;
+      inp.value = S.caps[k] || "";
+      inp.placeholder = keys.length > 1 ? c.name.split(" ")[0] : "say something…";
+      inp.oninput = function(){
+        S.caps[k] = this.value;
+        startPreview();               // repaint only, so the field keeps focus
+      };
+      row.appendChild(lab); row.appendChild(inp);
+      host.appendChild(row);
+    });
+    $("capnote").textContent = keys.length > 1 ? "one per character" : "";
+  }
+
+  $("usenames").onclick = function(){
+    var keys = members();
+    keys.forEach(function(k){
+      var c = charOf(k);
+      S.caps[k] = keys.length > 1 ? c.name.split(" ")[0] : c.name;
+    });
+    refresh();
+  };
+  $("clearcaps").onclick = function(){
+    members().forEach(function(k){ delete S.caps[k]; });
+    refresh();
+  };
+  $("capcolor").oninput = function(){ S.capColor = this.value; startPreview(); };
+
+  $("flip").onclick  = function(){ S.flip = !S.flip; refresh(); };
+  $("fps").oninput   = function(){ S.fps = +this.value; refresh(); };
+  $("clearLineup").onclick = function(){ S.lineup = []; refresh(); };
+  $("prev").onclick  = function(){ step(-1); };
+  $("next").onclick  = function(){ step(1); };
+  function step(d){
+    var i = CHARS.findIndex(function(c){ return c.key === S.key; });
+    S.key = CHARS[(i + d + CHARS.length) % CHARS.length].key;
+    S.lineup = [];
+    refresh();
+  }
+
+  function toggleLineup(k){
+    var i = S.lineup.indexOf(k);
+    if (i >= 0) S.lineup.splice(i,1);
+    else if (S.lineup.length < 8) S.lineup.push(k);
+    if (S.lineup.length === 1) S.key = S.lineup[0];
+    refresh();
+  }
+
+  /* ---------- browse grid ----------
+     The folder build points the cards at the pre-baked GIFs, so anyone can just
+     right-click and save one. The single-file build has no folder to point at,
+     so the cards animate on canvas off the same sheets the studio uses. */
+  var TICKING = [];
+  function thumb(c){
+    if (!SINGLE_FILE){
+      var img = new Image();
+      img.src = "gifs/" + c.key + "/" + c.key + "-walk-down.gif";
+      img.alt = c.name + " walking";
+      img.loading = "lazy";
+      return img;
+    }
+    var cv = document.createElement("canvas");
+    cv.width = FW; cv.height = FH;
+    cv.setAttribute("aria-label", c.name + " walking");
+    TICKING.push({cv:cv, ctx:cv.getContext("2d"), key:c.key, seq:c.walk.down});
+    return cv;
+  }
+
+  var tickStart = null;
+  function tickThumbs(t){
+    requestAnimationFrame(tickThumbs);
+    if (tickStart === null) tickStart = t;
+    var i = Math.floor((t - tickStart) / 125);           // 8 fps, shared by all cards
+    if (i === tickThumbs.last) return;
+    tickThumbs.last = i;
+    TICKING.forEach(function(o){
+      var img = SHEETS[o.key];
+      if (!img) return;
+      o.ctx.clearRect(0,0,FW,FH);
+      o.ctx.imageSmoothingEnabled = false;
+      o.ctx.drawImage(img, o.seq[i % o.seq.length]*FW,0,FW,FH, 0,0,FW,FH);
+    });
+  }
+  if (SINGLE_FILE) requestAnimationFrame(tickThumbs);
+
+  function paintGrid(){
+    TICKING.length = 0;
+    var q = $("q").value.trim().toLowerCase();
+    var grid = $("grid"), shown = 0;
+    grid.innerHTML = "";
+    CHARS.forEach(function(c){
+      if (q && (c.name + " " + c.title + " " + c.key).toLowerCase().indexOf(q) < 0) return;
+      shown++;
+      var card = document.createElement("div");
+      card.className = "card" + (c.key === S.key && !S.lineup.length ? " on" : "");
+      card.appendChild(thumb(c));
+      card.insertAdjacentHTML("beforeend",
+        '<div class="nm">' + c.name + '</div>' +
+        '<div class="ti">' + (c.title || "") + '</div>');
+      card.onclick = function(){ S.key = c.key; S.lineup = []; refresh(); };
+
+      var add = document.createElement("button");
+      add.className = "add" + (S.lineup.indexOf(c.key) >= 0 ? " on" : "");
+      add.textContent = S.lineup.indexOf(c.key) >= 0 ? "✓" : "+";
+      add.title = "Add to a group GIF";
+      add.onclick = function(e){ e.stopPropagation(); toggleLineup(c.key); };
+      card.appendChild(add);
+
+      grid.appendChild(card);
+    });
+    $("count").textContent = shown + " of " + CHARS.length;
+  }
+
+  $("q").oninput = paintGrid;
+
+  function refresh(){ paintControls(); paintGrid(); startPreview(); }
+
+  /* ---------- boot ---------- */
+  var pending = CHARS.length;
+  CHARS.forEach(function(c){
+    var img = new Image();
+    img.onload = function(){ SHEETS[c.key] = img; if (--pending === 0) refresh(); };
+    img.onerror = function(){ if (--pending === 0) refresh(); };
+    img.src = c.sheet;
+  });
+
+  $("hdrcount").textContent = CHARS.length + " characters · 7 actions each.";
+  $("fcount").textContent = CHARS.length;
+  if (SINGLE_FILE){
+    // no folder to read from; the cards animate on canvas instead
+    $("banner").remove();
+    $("folderNote").remove();
+  } else {
+    $("banner").src = $("banner").dataset.src;
+  }
+  paintControls(); paintGrid();
+})();
+</script>
+</body>
+</html>

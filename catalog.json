@@ -1,0 +1,1095 @@
+{
+ "frame": [
+  48,
+  72
+ ],
+ "scale": 4,
+ "fps": 8,
+ "characters": [
+  {
+   "key": "muhammad",
+   "name": "Mohammed Almeshekah",
+   "title": "Team lead",
+   "box": [
+    5,
+    2,
+    43,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/muhammad/muhammad-walk-down.gif",
+    "walk-up": "gifs/muhammad/muhammad-walk-up.gif",
+    "walk-left": "gifs/muhammad/muhammad-walk-left.gif",
+    "walk-right": "gifs/muhammad/muhammad-walk-right.gif",
+    "turn": "gifs/muhammad/muhammad-turn.gif",
+    "walk-across": "gifs/muhammad/muhammad-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/muhammad/muhammad-stand-down.png",
+    "stand-up": "gifs/muhammad/muhammad-stand-up.png",
+    "stand-left": "gifs/muhammad/muhammad-stand-left.png",
+    "stand-right": "gifs/muhammad/muhammad-stand-right.png"
+   }
+  },
+  {
+   "key": "sarah",
+   "name": "Sarah AlSaleh",
+   "title": "Team lead",
+   "box": [
+    6,
+    2,
+    41,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/sarah/sarah-walk-down.gif",
+    "walk-up": "gifs/sarah/sarah-walk-up.gif",
+    "walk-left": "gifs/sarah/sarah-walk-left.gif",
+    "walk-right": "gifs/sarah/sarah-walk-right.gif",
+    "turn": "gifs/sarah/sarah-turn.gif",
+    "walk-across": "gifs/sarah/sarah-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/sarah/sarah-stand-down.png",
+    "stand-up": "gifs/sarah/sarah-stand-up.png",
+    "stand-left": "gifs/sarah/sarah-stand-left.png",
+    "stand-right": "gifs/sarah/sarah-stand-right.png"
+   }
+  },
+  {
+   "key": "mbs",
+   "name": "Mohammed bin Salman",
+   "title": "HRH the Crown Prince",
+   "box": [
+    2,
+    2,
+    45,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/mbs/mbs-walk-down.gif",
+    "walk-up": "gifs/mbs/mbs-walk-up.gif",
+    "walk-left": "gifs/mbs/mbs-walk-left.gif",
+    "walk-right": "gifs/mbs/mbs-walk-right.gif",
+    "turn": "gifs/mbs/mbs-turn.gif",
+    "walk-across": "gifs/mbs/mbs-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/mbs/mbs-stand-down.png",
+    "stand-up": "gifs/mbs/mbs-stand-up.png",
+    "stand-left": "gifs/mbs/mbs-stand-left.png",
+    "stand-right": "gifs/mbs/mbs-stand-right.png"
+   }
+  },
+  {
+   "key": "noor_alhazmi",
+   "name": "Noor Alhazmi",
+   "title": "THE GOAT",
+   "box": [
+    0,
+    2,
+    48,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/noor_alhazmi/noor_alhazmi-walk-down.gif",
+    "walk-up": "gifs/noor_alhazmi/noor_alhazmi-walk-up.gif",
+    "walk-left": "gifs/noor_alhazmi/noor_alhazmi-walk-left.gif",
+    "walk-right": "gifs/noor_alhazmi/noor_alhazmi-walk-right.gif",
+    "turn": "gifs/noor_alhazmi/noor_alhazmi-turn.gif",
+    "walk-across": "gifs/noor_alhazmi/noor_alhazmi-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/noor_alhazmi/noor_alhazmi-stand-down.png",
+    "stand-up": "gifs/noor_alhazmi/noor_alhazmi-stand-up.png",
+    "stand-left": "gifs/noor_alhazmi/noor_alhazmi-stand-left.png",
+    "stand-right": "gifs/noor_alhazmi/noor_alhazmi-stand-right.png"
+   }
+  },
+  {
+   "key": "yazan_alflayyeh",
+   "name": "Yazan Alflayyeh",
+   "title": "Author of the Accord",
+   "box": [
+    5,
+    2,
+    43,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "right": 5,
+    "left": 11,
+    "up": 0
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "right": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "left": [
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "up": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/yazan_alflayyeh/yazan_alflayyeh-walk-down.gif",
+    "walk-up": "gifs/yazan_alflayyeh/yazan_alflayyeh-walk-up.gif",
+    "walk-left": "gifs/yazan_alflayyeh/yazan_alflayyeh-walk-left.gif",
+    "walk-right": "gifs/yazan_alflayyeh/yazan_alflayyeh-walk-right.gif",
+    "turn": "gifs/yazan_alflayyeh/yazan_alflayyeh-turn.gif",
+    "walk-across": "gifs/yazan_alflayyeh/yazan_alflayyeh-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/yazan_alflayyeh/yazan_alflayyeh-stand-down.png",
+    "stand-up": "gifs/yazan_alflayyeh/yazan_alflayyeh-stand-up.png",
+    "stand-left": "gifs/yazan_alflayyeh/yazan_alflayyeh-stand-left.png",
+    "stand-right": "gifs/yazan_alflayyeh/yazan_alflayyeh-stand-right.png"
+   }
+  },
+  {
+   "key": "lama_alahdal",
+   "name": "Lama Alahdal",
+   "title": "The Plan",
+   "box": [
+    7,
+    2,
+    41,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/lama_alahdal/lama_alahdal-walk-down.gif",
+    "walk-up": "gifs/lama_alahdal/lama_alahdal-walk-up.gif",
+    "walk-left": "gifs/lama_alahdal/lama_alahdal-walk-left.gif",
+    "walk-right": "gifs/lama_alahdal/lama_alahdal-walk-right.gif",
+    "turn": "gifs/lama_alahdal/lama_alahdal-turn.gif",
+    "walk-across": "gifs/lama_alahdal/lama_alahdal-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/lama_alahdal/lama_alahdal-stand-down.png",
+    "stand-up": "gifs/lama_alahdal/lama_alahdal-stand-up.png",
+    "stand-left": "gifs/lama_alahdal/lama_alahdal-stand-left.png",
+    "stand-right": "gifs/lama_alahdal/lama_alahdal-stand-right.png"
+   }
+  },
+  {
+   "key": "lama_albouyalayn",
+   "name": "Lama Albouyalayn",
+   "title": "The Check",
+   "box": [
+    5,
+    2,
+    42,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/lama_albouyalayn/lama_albouyalayn-walk-down.gif",
+    "walk-up": "gifs/lama_albouyalayn/lama_albouyalayn-walk-up.gif",
+    "walk-left": "gifs/lama_albouyalayn/lama_albouyalayn-walk-left.gif",
+    "walk-right": "gifs/lama_albouyalayn/lama_albouyalayn-walk-right.gif",
+    "turn": "gifs/lama_albouyalayn/lama_albouyalayn-turn.gif",
+    "walk-across": "gifs/lama_albouyalayn/lama_albouyalayn-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/lama_albouyalayn/lama_albouyalayn-stand-down.png",
+    "stand-up": "gifs/lama_albouyalayn/lama_albouyalayn-stand-up.png",
+    "stand-left": "gifs/lama_albouyalayn/lama_albouyalayn-stand-left.png",
+    "stand-right": "gifs/lama_albouyalayn/lama_albouyalayn-stand-right.png"
+   }
+  },
+  {
+   "key": "rawad",
+   "name": "Rawad Elgasseer",
+   "title": "The Bowling GOAT",
+   "box": [
+    0,
+    2,
+    47,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/rawad/rawad-walk-down.gif",
+    "walk-up": "gifs/rawad/rawad-walk-up.gif",
+    "walk-left": "gifs/rawad/rawad-walk-left.gif",
+    "walk-right": "gifs/rawad/rawad-walk-right.gif",
+    "turn": "gifs/rawad/rawad-turn.gif",
+    "walk-across": "gifs/rawad/rawad-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/rawad/rawad-stand-down.png",
+    "stand-up": "gifs/rawad/rawad-stand-up.png",
+    "stand-left": "gifs/rawad/rawad-stand-left.png",
+    "stand-right": "gifs/rawad/rawad-stand-right.png"
+   }
+  },
+  {
+   "key": "raed",
+   "name": "Raed Tulbah",
+   "title": "The Date",
+   "box": [
+    6,
+    2,
+    42,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/raed/raed-walk-down.gif",
+    "walk-up": "gifs/raed/raed-walk-up.gif",
+    "walk-left": "gifs/raed/raed-walk-left.gif",
+    "walk-right": "gifs/raed/raed-walk-right.gif",
+    "turn": "gifs/raed/raed-turn.gif",
+    "walk-across": "gifs/raed/raed-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/raed/raed-stand-down.png",
+    "stand-up": "gifs/raed/raed-stand-up.png",
+    "stand-left": "gifs/raed/raed-stand-left.png",
+    "stand-right": "gifs/raed/raed-stand-right.png"
+   }
+  },
+  {
+   "key": "abdulelah",
+   "name": "Abdulelah",
+   "title": "The Model",
+   "box": [
+    8,
+    2,
+    40,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/abdulelah/abdulelah-walk-down.gif",
+    "walk-up": "gifs/abdulelah/abdulelah-walk-up.gif",
+    "walk-left": "gifs/abdulelah/abdulelah-walk-left.gif",
+    "walk-right": "gifs/abdulelah/abdulelah-walk-right.gif",
+    "turn": "gifs/abdulelah/abdulelah-turn.gif",
+    "walk-across": "gifs/abdulelah/abdulelah-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/abdulelah/abdulelah-stand-down.png",
+    "stand-up": "gifs/abdulelah/abdulelah-stand-up.png",
+    "stand-left": "gifs/abdulelah/abdulelah-stand-left.png",
+    "stand-right": "gifs/abdulelah/abdulelah-stand-right.png"
+   }
+  },
+  {
+   "key": "abdulaziz",
+   "name": "Abdulaziz AlDakheel",
+   "title": "First Customer",
+   "box": [
+    5,
+    2,
+    42,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/abdulaziz/abdulaziz-walk-down.gif",
+    "walk-up": "gifs/abdulaziz/abdulaziz-walk-up.gif",
+    "walk-left": "gifs/abdulaziz/abdulaziz-walk-left.gif",
+    "walk-right": "gifs/abdulaziz/abdulaziz-walk-right.gif",
+    "turn": "gifs/abdulaziz/abdulaziz-turn.gif",
+    "walk-across": "gifs/abdulaziz/abdulaziz-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/abdulaziz/abdulaziz-stand-down.png",
+    "stand-up": "gifs/abdulaziz/abdulaziz-stand-up.png",
+    "stand-left": "gifs/abdulaziz/abdulaziz-stand-left.png",
+    "stand-right": "gifs/abdulaziz/abdulaziz-stand-right.png"
+   }
+  },
+  {
+   "key": "abdulrahman",
+   "name": "Abdulrahman Alhamdan",
+   "title": "The Forecast",
+   "box": [
+    5,
+    2,
+    42,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/abdulrahman/abdulrahman-walk-down.gif",
+    "walk-up": "gifs/abdulrahman/abdulrahman-walk-up.gif",
+    "walk-left": "gifs/abdulrahman/abdulrahman-walk-left.gif",
+    "walk-right": "gifs/abdulrahman/abdulrahman-walk-right.gif",
+    "turn": "gifs/abdulrahman/abdulrahman-turn.gif",
+    "walk-across": "gifs/abdulrahman/abdulrahman-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/abdulrahman/abdulrahman-stand-down.png",
+    "stand-up": "gifs/abdulrahman/abdulrahman-stand-up.png",
+    "stand-left": "gifs/abdulrahman/abdulrahman-stand-left.png",
+    "stand-right": "gifs/abdulrahman/abdulrahman-stand-right.png"
+   }
+  },
+  {
+   "key": "almontaha",
+   "name": "Almontaha Sonbul",
+   "title": "The Problem in the Forecast",
+   "box": [
+    5,
+    2,
+    43,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/almontaha/almontaha-walk-down.gif",
+    "walk-up": "gifs/almontaha/almontaha-walk-up.gif",
+    "walk-left": "gifs/almontaha/almontaha-walk-left.gif",
+    "walk-right": "gifs/almontaha/almontaha-walk-right.gif",
+    "turn": "gifs/almontaha/almontaha-turn.gif",
+    "walk-across": "gifs/almontaha/almontaha-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/almontaha/almontaha-stand-down.png",
+    "stand-up": "gifs/almontaha/almontaha-stand-up.png",
+    "stand-left": "gifs/almontaha/almontaha-stand-left.png",
+    "stand-right": "gifs/almontaha/almontaha-stand-right.png"
+   }
+  },
+  {
+   "key": "layla",
+   "name": "Layla AlGhamdi",
+   "title": "Makes It Make Sense",
+   "box": [
+    6,
+    2,
+    42,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/layla/layla-walk-down.gif",
+    "walk-up": "gifs/layla/layla-walk-up.gif",
+    "walk-left": "gifs/layla/layla-walk-left.gif",
+    "walk-right": "gifs/layla/layla-walk-right.gif",
+    "turn": "gifs/layla/layla-turn.gif",
+    "walk-across": "gifs/layla/layla-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/layla/layla-stand-down.png",
+    "stand-up": "gifs/layla/layla-stand-up.png",
+    "stand-left": "gifs/layla/layla-stand-left.png",
+    "stand-right": "gifs/layla/layla-stand-right.png"
+   }
+  },
+  {
+   "key": "farah",
+   "name": "Farah AlRubaish",
+   "title": "Four Words",
+   "box": [
+    5,
+    2,
+    43,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/farah/farah-walk-down.gif",
+    "walk-up": "gifs/farah/farah-walk-up.gif",
+    "walk-left": "gifs/farah/farah-walk-left.gif",
+    "walk-right": "gifs/farah/farah-walk-right.gif",
+    "turn": "gifs/farah/farah-turn.gif",
+    "walk-across": "gifs/farah/farah-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/farah/farah-stand-down.png",
+    "stand-up": "gifs/farah/farah-stand-up.png",
+    "stand-left": "gifs/farah/farah-stand-left.png",
+    "stand-right": "gifs/farah/farah-stand-right.png"
+   }
+  },
+  {
+   "key": "mahmoud",
+   "name": "Mahmoud Alhussen",
+   "title": "Reads the Contract",
+   "box": [
+    5,
+    2,
+    42,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/mahmoud/mahmoud-walk-down.gif",
+    "walk-up": "gifs/mahmoud/mahmoud-walk-up.gif",
+    "walk-left": "gifs/mahmoud/mahmoud-walk-left.gif",
+    "walk-right": "gifs/mahmoud/mahmoud-walk-right.gif",
+    "turn": "gifs/mahmoud/mahmoud-turn.gif",
+    "walk-across": "gifs/mahmoud/mahmoud-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/mahmoud/mahmoud-stand-down.png",
+    "stand-up": "gifs/mahmoud/mahmoud-stand-up.png",
+    "stand-left": "gifs/mahmoud/mahmoud-stand-left.png",
+    "stand-right": "gifs/mahmoud/mahmoud-stand-right.png"
+   }
+  },
+  {
+   "key": "biyari",
+   "name": "Mohammad Biyari",
+   "title": "Emotional Support",
+   "box": [
+    5,
+    2,
+    43,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/biyari/biyari-walk-down.gif",
+    "walk-up": "gifs/biyari/biyari-walk-up.gif",
+    "walk-left": "gifs/biyari/biyari-walk-left.gif",
+    "walk-right": "gifs/biyari/biyari-walk-right.gif",
+    "turn": "gifs/biyari/biyari-turn.gif",
+    "walk-across": "gifs/biyari/biyari-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/biyari/biyari-stand-down.png",
+    "stand-up": "gifs/biyari/biyari-stand-up.png",
+    "stand-left": "gifs/biyari/biyari-stand-left.png",
+    "stand-right": "gifs/biyari/biyari-stand-right.png"
+   }
+  },
+  {
+   "key": "marwan",
+   "name": "Marwan",
+   "title": "Office Manager",
+   "box": [
+    6,
+    2,
+    42,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/marwan/marwan-walk-down.gif",
+    "walk-up": "gifs/marwan/marwan-walk-up.gif",
+    "walk-left": "gifs/marwan/marwan-walk-left.gif",
+    "walk-right": "gifs/marwan/marwan-walk-right.gif",
+    "turn": "gifs/marwan/marwan-turn.gif",
+    "walk-across": "gifs/marwan/marwan-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/marwan/marwan-stand-down.png",
+    "stand-up": "gifs/marwan/marwan-stand-up.png",
+    "stand-left": "gifs/marwan/marwan-stand-left.png",
+    "stand-right": "gifs/marwan/marwan-stand-right.png"
+   }
+  },
+  {
+   "key": "nora_alsarhan",
+   "name": "Nora Alsarhan",
+   "title": "CEO of SVC",
+   "box": [
+    0,
+    2,
+    48,
+    70
+   ],
+   "idle": {
+    "down": 0,
+    "up": 5,
+    "left": 10,
+    "right": 15
+   },
+   "walk": {
+    "down": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "up": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "left": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "right": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "gifs": {
+    "walk-down": "gifs/nora_alsarhan/nora_alsarhan-walk-down.gif",
+    "walk-up": "gifs/nora_alsarhan/nora_alsarhan-walk-up.gif",
+    "walk-left": "gifs/nora_alsarhan/nora_alsarhan-walk-left.gif",
+    "walk-right": "gifs/nora_alsarhan/nora_alsarhan-walk-right.gif",
+    "turn": "gifs/nora_alsarhan/nora_alsarhan-turn.gif",
+    "walk-across": "gifs/nora_alsarhan/nora_alsarhan-walk-across.gif"
+   },
+   "stills": {
+    "stand-down": "gifs/nora_alsarhan/nora_alsarhan-stand-down.png",
+    "stand-up": "gifs/nora_alsarhan/nora_alsarhan-stand-up.png",
+    "stand-left": "gifs/nora_alsarhan/nora_alsarhan-stand-left.png",
+    "stand-right": "gifs/nora_alsarhan/nora_alsarhan-stand-right.png"
+   }
+  }
+ ]
+}
